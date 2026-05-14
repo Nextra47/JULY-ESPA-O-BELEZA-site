@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jully Espaço Beleza – Salão de Beleza e Estética | Guabiruba</title>
+    <meta name="description" content="Jully Espaço Beleza – Salão de beleza e estética em Guabiruba. Cabelo, unhas, estética, maquiagem e muito mais. Rua Brusque, 111, Centro.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose:        #7D1C4A;
+            --rose-light:  #A83268;
+            --gold:        #C9A96E;
+            --gold-light:  #E8D5A3;
+            --cream:       #FDF6EE;
+            --cream-dark:  #F5E8D8;
+            --plum:        #2D0A1E;
+            --plum-mid:    #4A1030;
+            --white:       #FFFAF5;
+            --body-text:   #4A3040;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: var(--cream);
+            color: var(--body-text);
+            overflow-x: hidden;
+        }
+
+        /* ── HEADER ─────────────────────────────────── */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 1.4rem 4rem;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all .4s ease;
+        }
+        header.scrolled {
+            background: rgba(45,10,30,.96);
+            backdrop-filter: blur(14px);
+            padding: .85rem 4rem;
+            box-shadow: 0 4px 40px rgba(125,28,74,.25);
+        }
+
+        .logo { display: flex; flex-direction: column; align-items: flex-start; }
+        .logo-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem; font-weight: 500;
+            color: var(--gold-light); letter-spacing: .18em; text-transform: uppercase; line-height: 1;
+        }
+        .logo-sub {
+            font-size: .52rem; font-weight: 500;
+            color: rgba(232,213,163,.6); letter-spacing: .42em; text-transform: uppercase; margin-top: 3px;
+        }
+
+        nav { display: flex; gap: 2.5rem; align-items: center; }
+        nav a {
+            font-size: .68rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase;
+            color: rgba(232,213,163,.75); text-decoration: none;
+            position: relative; transition: color .3s;
+        }
+        nav a::after {
+            content: ''; position: absolute; bottom: -3px; left: 0;
+            width: 0; height: 1px; background: var(--gold); transition: width .3s ease;
+        }
+        nav a:hover { color: var(--gold-light); }
+        nav a:hover::after { width: 100%; }
+        .nav-cta {
+            border: 1px solid var(--gold) !important;
+            padding: .5rem 1.6rem; color: var(--gold) !important;
+            transition: all .3s ease !important;
+        }
+        .nav-cta:hover { background: var(--gold) !important; color: var(--plum) !important; }
+        .nav-cta::after { display: none !important; }
+
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+        .hamburger span { display: block; width: 22px; height: 1px; background: var(--gold-light); transition: all .3s; }
+
+        /* ── MOBILE MENU ─────────────────────────────── */
+        .mobile-menu {
+            display: none; position: fixed; inset: 0; z-index: 99;
+            background: rgba(45,10,30,.98);
+            flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+        }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem; font-weight: 300; color: var(--cream);
+            text-decoration: none; letter-spacing: .08em; transition: color .3s;
+        }
+        .mobile-menu a:hover { color: var(--gold-light); }
+        .close-menu {
+            position: absolute; top: 1.8rem; right: 2rem;
+            background: none; border: none; cursor: pointer;
+            color: var(--gold); font-size: 1.4rem; line-height: 1;
+        }
+
+        /* ── KEYFRAMES ───────────────────────────────── */
+        @keyframes fade-up   { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes fade-in   { from { opacity:0; } to { opacity:1; } }
+        @keyframes float-pt  { 0%{opacity:0;transform:translateY(100vh) scale(0)} 10%{opacity:.5} 90%{opacity:.1} 100%{opacity:0;transform:translateY(-10vh) scale(1.5)} }
+        @keyframes sc-pulse  { 0%,100%{opacity:.45;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(.55)} }
+        @keyframes pulse-wa  { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)} 50%{box-shadow:0 4px 30px rgba(37,211,102,.7),0 0 0 8px rgba(37,211,102,.1)} }
+
+        /* ── HERO ────────────────────────────────────── */
+        #hero {
+            position: relative; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 18% 55%, rgba(125,28,74,.85) 0%, transparent 58%),
+                radial-gradient(ellipse at 78% 20%, rgba(201,169,110,.28) 0%, transparent 50%),
+                radial-gradient(ellipse at 62% 82%, rgba(74,16,48,.9) 0%, transparent 55%),
+                linear-gradient(135deg, #2D0A1E 0%, #4A1030 45%, #1A0510 100%);
+        }
+
+        .hero-ornament {
+            position: absolute; opacity: .11; pointer-events: none;
+        }
+        .hero-ornament-l { left: -1%; top: 50%; transform: translateY(-50%); width: 28vw; max-width: 380px; }
+        .hero-ornament-r { right: -1%; top: 50%; transform: translateY(-50%) scaleX(-1); width: 28vw; max-width: 380px; }
+
+        .particles { position: absolute; inset: 0; pointer-events: none; }
+        .particle {
+            position: absolute; border-radius: 50%; opacity: 0;
+            animation: float-pt linear infinite;
+            background: var(--gold);
+        }
+
+        .hero-content {
+            position: relative; z-index: 2;
+            text-align: center; padding: 2rem; max-width: 920px;
+        }
+        .hero-eyebrow {
+            font-size: .63rem; font-weight: 600; letter-spacing: .52em;
+            color: var(--gold); text-transform: uppercase;
+            margin-bottom: 1.6rem; display: block;
+            opacity: 0; animation: fade-up 1s ease .3s forwards;
+        }
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8.5vw, 7.2rem); font-weight: 300;
+            color: var(--cream); line-height: 1.04;
+            opacity: 0; animation: fade-up 1s ease .6s forwards;
+        }
+        .hero-title em { font-style: italic; color: var(--gold-light); }
+        .hero-divider {
+            width: 90px; height: 1px; margin: 2rem auto;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0; animation: fade-in 1s ease 1s forwards;
+        }
+        .hero-sub {
+            font-size: .82rem; font-weight: 300; letter-spacing: .22em; text-transform: uppercase;
+            color: rgba(253,246,238,.65); margin-bottom: 3rem;
+            opacity: 0; animation: fade-up 1s ease .9s forwards;
+        }
+        .hero-actions {
+            display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+            opacity: 0; animation: fade-up 1s ease 1.2s forwards;
+        }
+
+        .btn-primary {
+            background: var(--gold); color: var(--plum);
+            padding: 1rem 2.6rem; font-size: .68rem; font-weight: 700;
+            letter-spacing: .3em; text-transform: uppercase; text-decoration: none;
+            border: none; cursor: pointer; display: inline-block;
+            position: relative; overflow: hidden; transition: color .3s;
+        }
+        .btn-primary::before {
+            content: ''; position: absolute; inset: 0;
+            background: var(--gold-light); transform: translateX(-100%); transition: transform .3s ease;
+        }
+        .btn-primary:hover::before { transform: translateX(0); }
+        .btn-primary span { position: relative; z-index: 1; }
+
+        .btn-outline {
+            background: transparent; color: var(--cream);
+            padding: 1rem 2.6rem; font-size: .68rem; font-weight: 500;
+            letter-spacing: .3em; text-transform: uppercase; text-decoration: none;
+            border: 1px solid rgba(253,246,238,.28); display: inline-block;
+            transition: all .3s ease;
+        }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+        .scroll-indicator {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: .5rem;
+            opacity: 0; animation: fade-in 1s ease 2.2s forwards;
+        }
+        .scroll-indicator span { font-size: .54rem; letter-spacing: .42em; color: rgba(201,169,110,.45); text-transform: uppercase; }
+        .scroll-line { width: 1px; height: 48px; background: linear-gradient(180deg, var(--gold), transparent); animation: sc-pulse 2s ease infinite; }
+
+        /* ── SECTION BASE ────────────────────────────── */
+        section { padding: 8rem 4rem; }
+
+        .section-eyebrow {
+            display: block; font-size: .6rem; font-weight: 600;
+            letter-spacing: .5em; color: var(--gold); text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300;
+            color: var(--plum); line-height: 1.2;
+        }
+        .section-title em { font-style: italic; color: var(--rose); }
+
+        .divider-gold {
+            width: 60px; height: 1px;
+            background: linear-gradient(90deg, var(--gold), transparent); margin: 1.6rem 0;
+        }
+        .divider-gold.c {
+            margin: 1.6rem auto;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent); width: 110px;
+        }
+
+        /* ── REVEAL ──────────────────────────────────── */
+        .reveal { opacity: 0; transform: translateY(38px); transition: opacity .8s ease, transform .8s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .d1 { transition-delay: .15s; } .d2 { transition-delay: .3s; }
+        .d3 { transition-delay: .45s; } .d4 { transition-delay: .6s; }
+        .d5 { transition-delay: .75s; }
+
+        /* ── SOBRE ───────────────────────────────────── */
+        #sobre {
+            background: var(--white);
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+        }
+        .sobre-visual { max-width: 380px; margin: 0 auto; width: 100%; }
+        .sobre-frame {
+            position: relative; width: 100%; height: 475px;
+            background: linear-gradient(145deg, var(--rose) 0%, var(--plum) 100%); overflow: hidden;
+        }
+        .sobre-frame::before {
+            content: ''; position: absolute; inset: 14px;
+            border: 1px solid rgba(201,169,110,.45); z-index: 2; pointer-events: none;
+        }
+        .sobre-inner {
+            position: absolute; inset: 0; overflow: hidden;
+        }
+        .sobre-photo, .sobre-illust {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform .8s ease;
+        }
+        .sobre-frame:hover .sobre-photo,
+        .sobre-frame:hover .sobre-illust { transform: scale(1.03); }
+        .sobre-photo-tint {
+            position: absolute; inset: 0; z-index: 1; pointer-events: none;
+            background: linear-gradient(160deg, rgba(125,28,74,.18) 0%, transparent 40%, rgba(45,10,30,.35) 100%);
+        }
+        .sobre-badge {
+            position: absolute; bottom: -1.5rem; right: -1.5rem;
+            width: 120px; height: 120px; background: var(--gold);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2;
+        }
+        .sobre-badge-icon { font-size: 1.8rem; color: var(--plum); line-height: 1; }
+        .sobre-badge-txt {
+            font-size: .52rem; font-weight: 700; letter-spacing: .12em;
+            color: var(--plum); text-transform: uppercase; text-align: center; line-height: 1.4; margin-top: 4px;
+        }
+        .sobre-body {
+            font-size: .93rem; font-weight: 300; line-height: 1.95; color: #5A3B4A; margin: 1.5rem 0;
+        }
+        .sobre-values {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 2.5rem;
+        }
+        .sval { border-left: 2px solid var(--gold); padding-left: 1rem; }
+        .sval h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem; font-weight: 500; color: var(--rose); margin-bottom: .3rem;
+        }
+        .sval p { font-size: .78rem; font-weight: 300; color: #7A5A6A; line-height: 1.65; }
+
+        /* ── SERVIÇOS ────────────────────────────────── */
+        #servicos { background: var(--plum); text-align: center; }
+        #servicos .section-title { color: var(--cream); }
+        #servicos .section-title em { color: var(--gold-light); }
+        .srv-intro {
+            font-size: .88rem; font-weight: 300; color: rgba(253,246,238,.55);
+            max-width: 520px; margin: 0 auto 4rem; line-height: 1.85;
+        }
+        .srv-grid {
+            display: grid; grid-template-columns: repeat(3,1fr);
+            gap: 2rem; max-width: 1200px; margin: 0 auto;
+        }
+        .srv-card {
+            background: rgba(125,28,74,.08); text-align: center;
+            position: relative; overflow: hidden; transition: transform .4s ease;
+            cursor: default; border: 1px solid rgba(201,169,110,.12);
+        }
+        .srv-card:hover { transform: translateY(-6px); border-color: rgba(201,169,110,.4); }
+        .srv-img-wrap {
+            position: relative; width: 100%; height: 220px; overflow: hidden;
+        }
+        .srv-img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform .8s ease;
+            filter: saturate(.9) brightness(.92);
+        }
+        .srv-card:hover .srv-img { transform: scale(1.08); }
+        .srv-img-overlay {
+            position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(180deg, rgba(45,10,30,.15) 0%, rgba(45,10,30,.55) 100%);
+        }
+        .srv-body { padding: 2rem 1.6rem 2.5rem; position: relative; }
+        .srv-line { width: 30px; height: 1px; background: var(--gold); margin: 0 auto 1rem; }
+        .srv-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem; font-weight: 400; color: var(--cream);
+            margin-bottom: .8rem;
+        }
+        .srv-desc {
+            font-size: .8rem; font-weight: 300; color: rgba(253,246,238,.6);
+            line-height: 1.75;
+        }
+
+        /* ── GALERIA ─────────────────────────────────── */
+        #galeria { background: var(--cream-dark); padding: 8rem 0; }
+        .gal-header { text-align: center; padding: 0 4rem 4rem; }
+        .gal-strip {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 2fr; gap: 4px; height: 420px;
+        }
+        .gal-item { position: relative; overflow: hidden; }
+        .gal-bg {
+            position: absolute; inset: 0; transition: transform .6s ease;
+            background-size: cover; background-position: center;
+            filter: saturate(.95);
+        }
+        .gal-item:hover .gal-bg { transform: scale(1.08); }
+        .gal-item:nth-child(1) .gal-bg { background-image: url('gal-1.jpg'); }
+        .gal-item:nth-child(2) .gal-bg { background-image: url('gal-2.jpg'); }
+        .gal-item:nth-child(3) .gal-bg { background-image: url('gal-3.jpg'); }
+        .gal-item:nth-child(4) .gal-bg { background-image: url('gal-4.jpg'); }
+        .gal-overlay {
+            position: absolute; inset: 0; background: rgba(45,10,30,0);
+            display: flex; align-items: center; justify-content: center; transition: background .4s;
+        }
+        .gal-item:hover .gal-overlay { background: rgba(45,10,30,.4); }
+        .gal-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem; font-weight: 300; color: #fff;
+            opacity: 0; transition: opacity .4s; letter-spacing: .1em;
+        }
+        .gal-item:hover .gal-label { opacity: 1; }
+
+        /* ── DEPOIMENTOS ─────────────────────────────── */
+        #depoimentos { background: var(--white); text-align: center; }
+        .dep-grid {
+            display: grid; grid-template-columns: repeat(3,1fr);
+            gap: 2rem; max-width: 1100px; margin: 4rem auto 0;
+        }
+        .dep-card {
+            background: var(--cream); padding: 2.5rem; text-align: left;
+            border-bottom: 2px solid var(--gold); transition: transform .3s ease;
+        }
+        .dep-card:hover { transform: translateY(-5px); }
+        .dep-stars { color: var(--gold); font-size: .78rem; margin-bottom: .8rem; }
+        .dep-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem; line-height: .65; color: var(--gold);
+            opacity: .35; font-weight: 300; margin-bottom: .5rem;
+        }
+        .dep-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.12rem; font-weight: 300; font-style: italic;
+            color: var(--plum-mid); line-height: 1.82; margin-bottom: 1.5rem;
+        }
+        .dep-author { display: flex; align-items: center; gap: .8rem; }
+        .dep-av {
+            width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+            background: linear-gradient(135deg, var(--rose) 0%, var(--plum) 100%);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold-light); font-weight: 500;
+        }
+        .dep-info h4 { font-size: .84rem; font-weight: 600; color: var(--rose); letter-spacing: .05em; }
+        .dep-info span { font-size: .68rem; color: #9A7A8A; letter-spacing: .1em; }
+
+        /* ── INSTAGRAM STRIP ─────────────────────────── */
+        #insta-strip { background: var(--cream-dark); padding: 4rem; text-align: center; }
+        .insta-label {
+            display: flex; align-items: center; justify-content: center; gap: .7rem; margin-bottom: 2rem;
+        }
+        .insta-label span {
+            font-size: .63rem; font-weight: 700; letter-spacing: .42em;
+            color: var(--rose); text-transform: uppercase;
+        }
+        .insta-handle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem; color: var(--plum); font-weight: 400; margin-bottom: 2.5rem; display: block;
+        }
+        .insta-handle a { color: inherit; text-decoration: none; transition: color .3s; }
+        .insta-handle a:hover { color: var(--rose); }
+        .insta-grid {
+            display: grid; grid-template-columns: repeat(6,1fr);
+            gap: 4px; max-width: 900px; margin: 0 auto;
+        }
+        .insta-cell { aspect-ratio: 1; overflow: hidden; cursor: pointer; position: relative; }
+        .insta-cell-in {
+            width: 100%; height: 100%; transition: transform .5s ease;
+            background-size: cover; background-position: center;
+        }
+        .insta-cell::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background: rgba(45,10,30,0); transition: background .3s ease;
+        }
+        .insta-cell:hover .insta-cell-in { transform: scale(1.1); }
+        .insta-cell:hover::after { background: rgba(125,28,74,.25); }
+        .insta-cell:nth-child(1) .insta-cell-in { background-image: url('insta-1.jpg'); }
+        .insta-cell:nth-child(2) .insta-cell-in { background-image: url('insta-2.jpg'); }
+        .insta-cell:nth-child(3) .insta-cell-in { background-image: url('insta-3.jpg'); }
+        .insta-cell:nth-child(4) .insta-cell-in { background-image: url('insta-4.jpg'); }
+        .insta-cell:nth-child(5) .insta-cell-in { background-image: url('insta-5.jpg'); }
+        .insta-cell:nth-child(6) .insta-cell-in { background-image: url('insta-6.jpg'); }
+
+        /* ── CONTATO ─────────────────────────────────── */
+        #contato {
+            background: linear-gradient(135deg, var(--plum) 0%, #3D0F25 55%, #1A0510 100%);
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+        }
+        #contato .section-title { color: var(--cream); }
+        #contato .section-title em { color: var(--gold-light); }
+        .ct-body {
+            font-size: .9rem; font-weight: 300; color: rgba(253,246,238,.62);
+            line-height: 1.9; margin: 1.5rem 0 2.5rem;
+        }
+        .ct-list { display: flex; flex-direction: column; gap: 1.3rem; }
+        .ct-item { display: flex; align-items: flex-start; gap: 1rem; }
+        .ct-icon {
+            width: 44px; height: 44px; flex-shrink: 0;
+            border: 1px solid rgba(201,169,110,.28);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; color: var(--gold);
+        }
+        .ct-label {
+            font-size: .58rem; font-weight: 700; letter-spacing: .36em;
+            color: var(--gold); text-transform: uppercase; margin-bottom: .22rem; display: block;
+        }
+        .ct-val {
+            font-size: .9rem; font-weight: 300; color: rgba(253,246,238,.8); line-height: 1.5;
+        }
+        .ct-val a { color: inherit; text-decoration: none; transition: color .3s; }
+        .ct-val a:hover { color: var(--gold-light); }
+
+        .ct-form {
+            background: rgba(255,255,255,.04); border: 1px solid rgba(201,169,110,.14); padding: 3rem;
+        }
+        .ct-form-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.85rem; font-weight: 300; color: var(--cream); margin-bottom: 2rem;
+        }
+        .fg { margin-bottom: 1.25rem; }
+        .fg label {
+            display: block; font-size: .58rem; font-weight: 700;
+            letter-spacing: .32em; color: var(--gold); text-transform: uppercase; margin-bottom: .5rem;
+        }
+        .fg input, .fg select, .fg textarea {
+            width: 100%; background: transparent;
+            border: none; border-bottom: 1px solid rgba(201,169,110,.28);
+            padding: .8rem 0; color: var(--cream);
+            font-family: 'Raleway', sans-serif; font-size: .85rem; font-weight: 300;
+            outline: none; transition: border-color .3s; -webkit-appearance: none; appearance: none;
+        }
+        .fg select { cursor: pointer; }
+        .fg select option { background: var(--plum); color: var(--cream); }
+        .fg input:focus, .fg select:focus, .fg textarea:focus { border-bottom-color: var(--gold); }
+        .fg input::placeholder, .fg textarea::placeholder { color: rgba(253,246,238,.22); }
+        .fg textarea { resize: none; height: 78px; }
+        .form-btn { width: 100%; margin-top: 1rem; }
+
+        /* ── FOOTER ──────────────────────────────────── */
+        footer {
+            background: #1A0510; padding: 3rem 4rem;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem;
+            border-top: 1px solid rgba(201,169,110,.1);
+        }
+        .f-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem; font-weight: 300; color: var(--gold-light); letter-spacing: .17em;
+        }
+        .f-center { text-align: center; }
+        .f-tag { font-size: .63rem; font-weight: 400; letter-spacing: .3em; color: rgba(201,169,110,.38); text-transform: uppercase; }
+        .f-copy { font-size: .62rem; font-weight: 300; color: rgba(253,246,238,.18); margin-top: .35rem; }
+        .f-social { display: flex; gap: 1rem; }
+        .f-social a {
+            width: 38px; height: 38px; border: 1px solid rgba(201,169,110,.2);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(201,169,110,.45); text-decoration: none; transition: all .3s; font-size: .8rem;
+        }
+        .f-social a:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,.08); }
+        .f-social svg { width: 16px; height: 16px; fill: currentColor; }
+
+        /* ── WHATSAPP FLOAT ──────────────────────────── */
+        .wa-float {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+            width: 58px; height: 58px; background: #25D366; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 20px rgba(37,211,102,.4); text-decoration: none;
+            transition: transform .3s ease; animation: pulse-wa 3s ease infinite;
+        }
+        .wa-float:hover { transform: scale(1.12); }
+        .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+        /* ── RESPONSIVE ──────────────────────────────── */
+        @media(max-width:1024px){
+            section{padding:6rem 3rem;}
+            #sobre{grid-template-columns:1fr;gap:3.5rem;}
+            .sobre-frame{max-width:400px;margin:0 auto;}
+            #contato{grid-template-columns:1fr;gap:3rem;}
+            .dep-grid{grid-template-columns:1fr 1fr;}
+            .srv-grid{grid-template-columns:1fr 1fr;}
+            header{padding:1.2rem 2.5rem;}
+            header.scrolled{padding:.8rem 2.5rem;}
+        }
+        @media(max-width:768px){
+            nav{display:none;} .hamburger{display:flex;}
+            section{padding:5rem 1.5rem;}
+            #sobre,#contato{padding:5rem 1.5rem;}
+            #galeria{padding:5rem 0;}
+            .gal-strip{grid-template-columns:1fr 1fr;height:auto;}
+            .gal-item{height:190px;}
+            .dep-grid{grid-template-columns:1fr;}
+            .srv-grid{grid-template-columns:1fr;gap:1.5rem;}
+            .insta-grid{grid-template-columns:repeat(3,1fr);}
+            footer{flex-direction:column;align-items:center;text-align:center;padding:2.5rem 1.5rem;}
+            header{padding:1.2rem 1.5rem;}
+            header.scrolled{padding:.8rem 1.5rem;}
+            .sobre-values{grid-template-columns:1fr;}
+            .ct-form{padding:2rem 1.5rem;}
+            #insta-strip{padding:3.5rem 1.5rem;}
+        }
+        @media(max-width:480px){
+            .hero-title{font-size:2.8rem;}
+            .gal-strip{grid-template-columns:1fr;}
+            .gal-item{height:210px;}
+            .insta-grid{grid-template-columns:repeat(2,1fr);}
+        }
+    </style>
+</head>
+<body>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <button class="close-menu" id="closeMenu">✕</button>
+    <a href="#sobre"       onclick="closeNav()">Sobre</a>
+    <a href="#servicos"    onclick="closeNav()">Serviços</a>
+    <a href="#galeria"     onclick="closeNav()">Galeria</a>
+    <a href="#depoimentos" onclick="closeNav()">Depoimentos</a>
+    <a href="#contato"     onclick="closeNav()">Contato</a>
+</div>
+
+<!-- Header -->
+<header id="mainHeader">
+    <div class="logo">
+        <span class="logo-name">Jully</span>
+        <span class="logo-sub">Espaço Beleza &amp; Estética</span>
+    </div>
+    <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato" class="nav-cta">Agendar</a>
+    </nav>
+    <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+    </div>
+</header>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+    <div class="hero-bg"></div>
+
+    <!-- Botanical SVG left -->
+    <svg class="hero-ornament hero-ornament-l" viewBox="0 0 300 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M150 585 Q80 505 105 400 Q125 300 65 200 Q22 118 82 48" stroke="#C9A96E" stroke-width="1.5" fill="none"/>
+        <path d="M105 400 Q165 370 185 308 Q205 248 172 188" stroke="#C9A96E" stroke-width="1" fill="none"/>
+        <path d="M65 200 Q115 212 142 272" stroke="#C9A96E" stroke-width="1" fill="none"/>
+        <ellipse cx="185" cy="308" rx="26" ry="15" fill="none" stroke="#C9A96E" stroke-width=".8" transform="rotate(-30 185 308)"/>
+        <ellipse cx="142" cy="272" rx="21" ry="12" fill="none" stroke="#C9A96E" stroke-width=".8" transform="rotate(22 142 272)"/>
+        <ellipse cx="172" cy="188" rx="18" ry="10" fill="none" stroke="#C9A96E" stroke-width=".8" transform="rotate(-45 172 188)"/>
+        <circle cx="82" cy="48" r="9" fill="none" stroke="#C9A96E" stroke-width=".8"/>
+        <path d="M60 50 Q82 28 102 54" stroke="#C9A96E" stroke-width=".8" fill="none"/>
+        <path d="M105 400 Q62 422 52 382" stroke="#C9A96E" stroke-width=".8" fill="none"/>
+        <ellipse cx="52" cy="378" rx="15" ry="10" fill="none" stroke="#C9A96E" stroke-width=".8" transform="rotate(32 52 378)"/>
+        <path d="M 65 200 Q 30 240 45 280" stroke="#C9A96E" stroke-width=".8" fill="none"/>
+        <ellipse cx="45" cy="282" rx="14" ry="9" fill="none" stroke="#C9A96E" stroke-width=".7" transform="rotate(-20 45 282)"/>
+    </svg>
+
+    <!-- Botanical SVG right (mirror) -->
+    <svg class="hero-ornament hero-ornament-r" viewBox="0 0 300 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M150 585 Q80 505 105 400 Q125 300 65 200 Q22 118 82 48" stroke="#C9A96E" stroke-width="1.5" fill="none"/>
+        <path d="M105 400 Q165 370 185 308 Q205 248 172 188" stroke="#C9A96E" stroke-width="1" fill="none"/>
+        <path d="M65 200 Q115 212 142 272" stroke="#C9A96E" stroke-width="1" fill="none"/>
+        <ellipse cx="185" cy="308" rx="26" ry="15" fill="none" stroke="#C9A96E" stroke-width=".8" transform="rotate(-30 185 308)"/>
+        <ellipse cx="142" cy="272" rx="21" ry="12" fill="none" stroke="#C9A96E" stroke-width=".8" transform="rotate(22 142 272)"/>
+        <ellipse cx="172" cy="188" rx="18" ry="10" fill="none" stroke="#C9A96E" stroke-width=".8" transform="rotate(-45 172 188)"/>
+        <circle cx="82" cy="48" r="9" fill="none" stroke="#C9A96E" stroke-width=".8"/>
+        <path d="M60 50 Q82 28 102 54" stroke="#C9A96E" stroke-width=".8" fill="none"/>
+        <ellipse cx="52" cy="378" rx="15" ry="10" fill="none" stroke="#C9A96E" stroke-width=".8" transform="rotate(32 52 378)"/>
+        <ellipse cx="45" cy="282" rx="14" ry="9" fill="none" stroke="#C9A96E" stroke-width=".7" transform="rotate(-20 45 282)"/>
+    </svg>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="hero-content">
+        <span class="hero-eyebrow">Guabiruba · Beleza &amp; Estética</span>
+        <h1 class="hero-title"><em>Jully</em><br>Espaço Beleza</h1>
+        <div class="hero-divider"></div>
+        <p class="hero-sub">Realçando sua beleza natural com excelência e cuidado</p>
+        <div class="hero-actions">
+            <a href="https://wa.me/5547933969405?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Jully%20Espa%C3%A7o%20Beleza." target="_blank" class="btn-primary"><span>Agendar Horário</span></a>
+            <a href="#servicos" class="btn-outline">Nossos Serviços</a>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">
+        <span>Rolar</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- ═══════════ SOBRE ═══════════ -->
+<section id="sobre">
+    <div class="sobre-visual">
+        <div class="sobre-frame">
+            <div class="sobre-inner">
+                <img class="sobre-photo" src="mulher.jpg" alt="Mulher elegante">
+                <div class="sobre-photo-tint"></div>
+            </div>
+            <div class="sobre-badge">
+                <span class="sobre-badge-icon">✦</span>
+                <span class="sobre-badge-txt">Beleza &<br>Estética</span>
+            </div>
+        </div>
+    </div>
+    <div>
+        <span class="section-eyebrow reveal">Nossa História</span>
+        <h2 class="section-title reveal d1">Um espaço pensado<br>para <em>realçar você</em></h2>
+        <div class="divider-gold reveal d2"></div>
+        <p class="sobre-body reveal d2">
+            O Jully Espaço Beleza nasceu do sonho de criar um ambiente onde cada cliente se sinta especial, acolhida e verdadeiramente transformada. Localizado no coração de Guabiruba, nosso salão une técnica apurada, produtos de alta qualidade e atendimento personalizado.
+        </p>
+        <p class="sobre-body reveal d3">
+            Nossa equipe está em constante atualização para oferecer o que há de mais moderno em beleza e estética — garantindo resultados que superam expectativas e momentos de bem-estar inesquecíveis.
+        </p>
+        <div class="sobre-values reveal d3">
+            <div class="sval">
+                <h4>Excelência</h4>
+                <p>Técnicas avançadas e produtos premium para resultados superiores.</p>
+            </div>
+            <div class="sval">
+                <h4>Acolhimento</h4>
+                <p>Cada visita é uma experiência única de cuidado e bem-estar.</p>
+            </div>
+            <div class="sval">
+                <h4>Inovação</h4>
+                <p>Sempre atualizados com as tendências e tecnologias do setor.</p>
+            </div>
+            <div class="sval">
+                <h4>Confiança</h4>
+                <p>Relacionamentos duradouros construídos com ética e transparência.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ SERVIÇOS ═══════════ -->
+<section id="servicos">
+    <span class="section-eyebrow reveal">O que oferecemos</span>
+    <h2 class="section-title reveal d1">Nossos <em>Serviços</em></h2>
+    <div class="divider-gold c reveal d1"></div>
+    <p class="srv-intro reveal d2">Do clássico ao contemporâneo, oferecemos uma gama completa de serviços para realçar sua beleza natural e cuidar do seu bem-estar.</p>
+    <div class="srv-grid reveal d2">
+        <div class="srv-card">
+            <div class="srv-img-wrap">
+                <img class="srv-img" src="srv-cabelo.jpg" alt="Cabelo">
+                <div class="srv-img-overlay"></div>
+            </div>
+            <div class="srv-body">
+                <div class="srv-line"></div>
+                <h3 class="srv-name">Cabelo</h3>
+                <p class="srv-desc">Cortes, coloração, mechas, alisamentos, tratamentos e penteados para todos os tipos de fio.</p>
+            </div>
+        </div>
+        <div class="srv-card">
+            <div class="srv-img-wrap">
+                <img class="srv-img" src="srv-estetica.jpg" alt="Estética">
+                <div class="srv-img-overlay"></div>
+            </div>
+            <div class="srv-body">
+                <div class="srv-line"></div>
+                <h3 class="srv-name">Estética</h3>
+                <p class="srv-desc">Limpeza de pele, faciais, peeling, hidratação e tratamentos corporais com tecnologia avançada.</p>
+            </div>
+        </div>
+        <div class="srv-card">
+            <div class="srv-img-wrap">
+                <img class="srv-img" src="srv-unhas.jpg" alt="Unhas">
+                <div class="srv-img-overlay"></div>
+            </div>
+            <div class="srv-body">
+                <div class="srv-line"></div>
+                <h3 class="srv-name">Unhas</h3>
+                <p class="srv-desc">Manicure, pedicure, alongamento, nail art e todos os tipos de aplicações para mãos e pés impecáveis.</p>
+            </div>
+        </div>
+        <div class="srv-card">
+            <div class="srv-img-wrap">
+                <img class="srv-img" src="srv-maquiagem.jpg" alt="Maquiagem">
+                <div class="srv-img-overlay"></div>
+            </div>
+            <div class="srv-body">
+                <div class="srv-line"></div>
+                <h3 class="srv-name">Maquiagem</h3>
+                <p class="srv-desc">Make social, noiva, artística e para eventos especiais, com técnicas duradouras e impecáveis.</p>
+            </div>
+        </div>
+        <div class="srv-card">
+            <div class="srv-img-wrap">
+                <img class="srv-img" src="srv-tratamentos.jpg" alt="Tratamentos">
+                <div class="srv-img-overlay"></div>
+            </div>
+            <div class="srv-body">
+                <div class="srv-line"></div>
+                <h3 class="srv-name">Tratamentos</h3>
+                <p class="srv-desc">Hidratação profunda, botox capilar, reconstrução e protocolos exclusivos para recuperar a beleza dos fios.</p>
+            </div>
+        </div>
+        <div class="srv-card">
+            <div class="srv-img-wrap">
+                <img class="srv-img" src="srv-depilacao.jpg" alt="Depilação">
+                <div class="srv-img-overlay"></div>
+            </div>
+            <div class="srv-body">
+                <div class="srv-line"></div>
+                <h3 class="srv-name">Depilação</h3>
+                <p class="srv-desc">Depilação com cera e linha para pele sempre macia, cuidada e livre de pelos indesejados.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ GALERIA ═══════════ -->
+<section id="galeria">
+    <div class="gal-header">
+        <span class="section-eyebrow reveal">Inspiração &amp; Arte</span>
+        <h2 class="section-title reveal d1">Nossa <em>Galeria</em></h2>
+        <div class="divider-gold c reveal d1"></div>
+    </div>
+    <div class="gal-strip reveal">
+        <div class="gal-item">
+            <div class="gal-bg"></div>
+            <div class="gal-overlay"><span class="gal-label">Coloração</span></div>
+        </div>
+        <div class="gal-item">
+            <div class="gal-bg"></div>
+            <div class="gal-overlay"><span class="gal-label">Unhas</span></div>
+        </div>
+        <div class="gal-item">
+            <div class="gal-bg"></div>
+            <div class="gal-overlay"><span class="gal-label">Make</span></div>
+        </div>
+        <div class="gal-item">
+            <div class="gal-bg"></div>
+            <div class="gal-overlay"><span class="gal-label">Penteados</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ DEPOIMENTOS ═══════════ -->
+<section id="depoimentos">
+    <span class="section-eyebrow reveal">O que dizem sobre nós</span>
+    <h2 class="section-title reveal d1">Clientes que <em>amam</em></h2>
+    <div class="divider-gold c reveal d1"></div>
+    <div class="dep-grid">
+        <div class="dep-card reveal d1">
+            <div class="dep-stars">★★★★★</div>
+            <div class="dep-quote">&ldquo;</div>
+            <p class="dep-text">Simplesmente maravilhoso! A Jully tem um talento incrível. Fiz coloração e meu cabelo ficou exatamente como eu sempre quis. Atendimento impecável do início ao fim.</p>
+            <div class="dep-author">
+                <div class="dep-av">A</div>
+                <div class="dep-info">
+                    <h4>Ana Paula</h4>
+                    <span>Cliente fiel · Guabiruba</span>
+                </div>
+            </div>
+        </div>
+        <div class="dep-card reveal d2">
+            <div class="dep-stars">★★★★★</div>
+            <div class="dep-quote">&ldquo;</div>
+            <p class="dep-text">Me sinto em casa sempre que venho aqui. O ambiente é lindo, a equipe é super atenciosa e os resultados são sempre incríveis. Minha pele nunca esteve tão bem!</p>
+            <div class="dep-author">
+                <div class="dep-av">C</div>
+                <div class="dep-info">
+                    <h4>Carla Mendes</h4>
+                    <span>Cliente desde 2022 · Guabiruba</span>
+                </div>
+            </div>
+        </div>
+        <div class="dep-card reveal d3">
+            <div class="dep-stars">★★★★★</div>
+            <div class="dep-quote">&ldquo;</div>
+            <p class="dep-text">Fiz a maquiagem para o meu casamento e fiquei deslumbrante. A Jully entendeu exatamente o que eu queria e superou todas as minhas expectativas. Recomendo demais!</p>
+            <div class="dep-author">
+                <div class="dep-av">M</div>
+                <div class="dep-info">
+                    <h4>Marina Souza</h4>
+                    <span>Noiva satisfeita · Brusque</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ INSTAGRAM STRIP ═══════════ -->
+<div id="insta-strip">
+    <div class="insta-label reveal">
+        <span>✦</span>
+        <span>Siga no Instagram</span>
+        <span>✦</span>
+    </div>
+    <a class="insta-handle reveal d1" href="https://instagram.com/jullyespacobelezaestetica" target="_blank">
+        @jullyespacobelezaestetica
+    </a>
+    <div class="insta-grid reveal d2">
+        <div class="insta-cell"><div class="insta-cell-in"></div></div>
+        <div class="insta-cell"><div class="insta-cell-in"></div></div>
+        <div class="insta-cell"><div class="insta-cell-in"></div></div>
+        <div class="insta-cell"><div class="insta-cell-in"></div></div>
+        <div class="insta-cell"><div class="insta-cell-in"></div></div>
+        <div class="insta-cell"><div class="insta-cell-in"></div></div>
+    </div>
+</div>
+
+<!-- ═══════════ CONTATO ═══════════ -->
+<section id="contato">
+    <div>
+        <span class="section-eyebrow reveal">Fale Conosco</span>
+        <h2 class="section-title reveal d1">Agende sua <em>visita</em></h2>
+        <div class="divider-gold reveal d1"></div>
+        <p class="ct-body reveal d2">Estamos prontas para atender você e transformar sua beleza. Entre em contato e agende seu horário — por telefone, WhatsApp ou Instagram.</p>
+        <div class="ct-list">
+            <div class="ct-item reveal d2">
+                <div class="ct-icon">📍</div>
+                <div>
+                    <span class="ct-label">Endereço</span>
+                    <span class="ct-val">Rua Brusque, 111, Centro<br>Guabiruba – SC</span>
+                </div>
+            </div>
+            <div class="ct-item reveal d3">
+                <div class="ct-icon">📞</div>
+                <div>
+                    <span class="ct-label">Telefone / WhatsApp</span>
+                    <span class="ct-val"><a href="tel:4733969405">(47) 3396-9405</a></span>
+                </div>
+            </div>
+            <div class="ct-item reveal d3">
+                <div class="ct-icon">📸</div>
+                <div>
+                    <span class="ct-label">Instagram</span>
+                    <span class="ct-val"><a href="https://instagram.com/jullyespacobelezaestetica" target="_blank">@jullyespacobelezaestetica</a></span>
+                </div>
+            </div>
+            <div class="ct-item reveal d4">
+                <div class="ct-icon">🕐</div>
+                <div>
+                    <span class="ct-label">Horário de Atendimento</span>
+                    <span class="ct-val">Seg–Sex: 8h às 19h<br>Sábado: 8h às 17h</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ct-form reveal d2">
+        <h3 class="ct-form-title">Solicite seu agendamento</h3>
+        <form onsubmit="handleForm(event)">
+            <div class="fg">
+                <label>Seu nome</label>
+                <input type="text" placeholder="Como podemos te chamar?" required>
+            </div>
+            <div class="fg">
+                <label>WhatsApp</label>
+                <input type="tel" placeholder="(47) 00000-0000" required>
+            </div>
+            <div class="fg">
+                <label>Serviço desejado</label>
+                <select required>
+                    <option value="" disabled selected>Escolha um serviço</option>
+                    <option>Cabelo – Corte</option>
+                    <option>Cabelo – Coloração / Mechas</option>
+                    <option>Cabelo – Tratamento / Botox</option>
+                    <option>Estética Facial</option>
+                    <option>Unhas – Manicure / Pedicure</option>
+                    <option>Unhas – Alongamento / Nail Art</option>
+                    <option>Maquiagem</option>
+                    <option>Depilação</option>
+                    <option>Outros</option>
+                </select>
+            </div>
+            <div class="fg">
+                <label>Mensagem (opcional)</label>
+                <textarea placeholder="Alguma observação especial?"></textarea>
+            </div>
+            <button type="submit" class="btn-primary form-btn"><span>Enviar via WhatsApp</span></button>
+        </form>
+    </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+    <div class="f-logo">JULLY ESPAÇO BELEZA</div>
+    <div class="f-center">
+        <p class="f-tag">Realçando sua beleza · Guabiruba – SC</p>
+        <p class="f-copy">© 2025 Jully Espaço Beleza. Todos os direitos reservados.</p>
+    </div>
+    <div class="f-social">
+        <a href="https://instagram.com/jullyespacobelezaestetica" target="_blank" title="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://wa.me/5547933969405" target="_blank" title="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </a>
+    </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/5547933969405?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Jully%20Espa%C3%A7o%20Beleza." target="_blank" class="wa-float" title="Fale pelo WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+    // Header scroll
+    const hdr = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => hdr.classList.toggle('scrolled', window.scrollY > 60));
+
+    // Mobile nav
+    const menu = document.getElementById('mobileMenu');
+    document.getElementById('hamburger').addEventListener('click', () => menu.classList.add('open'));
+    document.getElementById('closeMenu').addEventListener('click', () => menu.classList.remove('open'));
+    function closeNav() { menu.classList.remove('open'); }
+
+    // Particles
+    (function() {
+        const c = document.getElementById('particles');
+        for (let i = 0; i < 28; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const sz = (Math.random() * 3 + 1) + 'px';
+            p.style.cssText = `left:${Math.random()*100}%;width:${sz};height:${sz};animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*18}s;`;
+            c.appendChild(p);
+        }
+    })();
+
+    // Reveal on scroll
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Form → WhatsApp
+    function handleForm(e) {
+        e.preventDefault();
+        const f = e.target;
+        const n  = f.querySelector('input[type="text"]').value;
+        const t  = f.querySelector('input[type="tel"]').value;
+        const s  = f.querySelector('select').value;
+        const m  = f.querySelector('textarea').value;
+        const msg = `Olá! Gostaria de agendar um horário.%0A%0A*Nome:* ${enc(n)}%0A*Tel:* ${enc(t)}%0A*Serviço:* ${enc(s)}${m?'%0A*Obs:* '+enc(m):''}`;
+        window.open(`https://wa.me/5547933969405?text=${msg}`, '_blank');
+    }
+    function enc(s) { return encodeURIComponent(s); }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const t = document.querySelector(a.getAttribute('href'));
+            if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+        });
+    });
+</script>
+</body>
+</html>
